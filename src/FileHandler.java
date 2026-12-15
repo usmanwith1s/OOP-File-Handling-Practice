@@ -71,4 +71,61 @@ public class FileHandler {
 
         return users;
     }
+    public void savePosts(ArrayList<Post> posts) {
+
+        try {
+
+            FileWriter fw = new FileWriter("data/posts.txt");
+            BufferedWriter bw = new BufferedWriter(fw);
+            for (Post post : posts) {
+
+                bw.write(post.getPostID() + "," +
+                        post.getUserID() + "," +
+                        post.getCaption() + "," +
+                        post.getLikes());
+
+                bw.newLine();
+            }
+
+            bw.close();
+        } catch (IOException e) {
+
+            System.out.println("Error writing post data.");
+
+        }
+    }
+    public ArrayList<Post> loadPosts() {
+
+        ArrayList<Post> posts = new ArrayList<>();
+
+        try {
+
+            FileReader fr = new FileReader("data/posts.txt");
+            BufferedReader br = new BufferedReader(fr);
+            String line;
+
+            while ((line = br.readLine()) != null) {
+
+                String[] data = line.split(",");
+
+                int postId = Integer.parseInt(data[0]);
+                int userId = Integer.parseInt(data[1]);
+                String caption = data[2];
+                int likes = Integer.parseInt(data[3]);
+
+                Post post = new Post(postId, userId, caption, likes);
+
+                posts.add(post);
+            }
+
+            br.close();
+
+        } catch (IOException e) {
+
+            System.out.println("Error reading post data.");
+
+        }
+
+        return posts;
+    }
 }
